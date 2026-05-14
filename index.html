@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, isnitial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>sparks technologies page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url(laptop.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        nav {
+            background-color: black;
+            padding: 20px;
+            text-align: right;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        
+        }
+        /* home icon */
+        nav i{
+            color: white;
+        }
+        nav i:hover{
+           color: rgb(45, 205, 211) 
+        }
+        nav a:hover{
+            color: rgb(45, 205, 211)
+        }
+
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .hero {
+            color: black;
+            padding: 20px 20px;
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+            font-size:large;
+        }
+        .search-container{
+            display:flex;
+            max-width: 500px;
+            border: 3px solid #ccc;
+            border-radius: 25px;
+            overflow:hidden;
+            justify-items: center;
+            margin:auto;
+        }
+        .search-input{
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 100%;
+            padding: 20px;
+            color: whitesmoke;
+            text-align: left;
+
+        }
+
+        .card {
+            width: 60%;
+            background: rgb(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 10px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid #ccc;
+            justify-items:flex-start;
+             }
+
+            button {
+            padding: 10px 15px;
+            background-color: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+             }
+
+        footer {
+            background-color:black;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        .card i{
+            color: white;
+            font-size: 40px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            justify-items:right;
+        }
+        .card i:hover{
+            color: rgb(60, 18, 160);
+            transform: scale(1.2);
+        }
+    .social-links i{
+        font-size: 30px;
+        padding: 10px;
+        color: white;
+        transition: color 0.3s ease;
+        align-items: center;
+        margin:auto;
+
+    }
+    .social-links i:hover{
+            color: rgb(182, 20, 133);
+        }
+        .form-container{
+            width: 300px;
+            padding:20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        /* style labels and inputs */
+        label{
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input{
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-bottom: auto;
+        }
+        /* Submit button styling */
+        button{
+            width: 30%;
+            padding: 10px 15px;
+            background-color:black;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover{
+            background-color:rgb(19, 157, 161)
+        }
+        @keyframes slideBg{
+            0%{ background-image: url('tech1.jpg')}
+            0%{ background-image: url('')}
+            0%{ background-image: url('')}
+            0%{ background-image: url('')}
+
+        }
+        /* undone */
+        .hero{
+            height: 10vh;
+            background-size: cover;
+            background-position: center;
+            animation: slideBg 15s infinite;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            nav a {
+                display: none;
+            }
+
+            nav.active a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header></header>
+<nav id="nav">
+    <span class="menu-toggle" onclick="toggleMenu()">☰ Menu</span>
+    <a onclick="showMessage('Home')">Home</a>
+    <a onclick="showMessage('About')">About</a>
+    <a onclick="showMessage('Services')">Services</a>
+    <a onclick="scrollToContact()">Contact</a>
+    <button onclick="location.href='login.html'">Login</button>
+</nav>
+
+<section class="hero">
+    <form class="search-container" action="/search" method="GET">
+<input type="search" name="q" placeholder="Search..." class="search-input">
+<button type="submit" class="search-button">
+    Search   
+</button>
+</form>
+    <h1> Welcome to sparks Technologies Limited</h1>
+</section>
+
+<div class="container">
+    <h2 id="dynamicText">Our Services</h2>
+
+    <div class="card">
+        <h3>Web Development</h3>
+        <i class="fa-solid fa-code"></i><!--web dev icon-->
+        <p>I build modern, responsive, and user-friendly websites that help businesses grow online, attract customers, and create a strong digital presence.
+</p>
+    </div>
+
+    <div class="card">
+        <h3>Graphic Design</h3>
+        <div class="my-icon"></div>
+        <i class="fa-solid fa-pen-nib"></i><!--web dev icon-->
+        <p>Creating creative and visually appealing designs that strengthen brand identity, capture attention, and leave a lasting impression.
+</p>
+    </div>
+
+    <div class="card">
+        <h3>IT Consulting</h3>
+        <i class="fa-solid fa-gear"></i><!--web dev icon-->
+        <p> Providing smart technology solutions and professional IT guidance to help businesses improve efficiency, security, and digital transformation.
+</p>
+    </div>
+
+    <h2>Contact Us</h2>
+    </form>
+    <div class="form-container">
+        <form action="/submit-data" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="user-name" placeholder="Enter your name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="user-email" placeholder="Enter email" required>
+            <button type="submit">Submit</button>
+         </form>
+    </div>
+<div class="social-links">
+    <!--icons for social media-->
+    <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+         <a href="#"><i class="fa-brands fa-square-instagram"></i></a>
+             <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a>
+</div>
+
+<footer>
+    <p>© Sparks Technologies Limited 2026 | All rights Reserved</p>
+</footer>
+
+<script>
+{
+    const images =[ 'tech.jpg'];
+    let index = 0;
+    const hero = document.getElementById('hero');
+    
+    setInterval(() => {
+        index = (index + 1) % images.length;
+        hero.style.backgroundImage = 'url(${images[index]})';
+    }, 5000);
+}
+{
+    const h1 =document.querySelector('h1');
+    const colors =['red', 'blue', 'green', 'orange'];
+    let index =0;
+     
+    setInterval(() => {
+        h1.style.color = colors[index];
+        index = (index + 1) % colors.length;
+    }, 3000); //3000 milliseconds = 3 seconds//
+}
+
+    function toggleMenu() {
+        document.getElementById("nav").classList.toggle("active");
+    }
+
+    function showMessage(page) {
+        alert("You clicked " + page + " page!");
+    }
+
+    function changeText() {
+        document.getElementById("dynamicText").innerText = "Our Services (Updated!)";
+    }
+
+    function submitForm(event) {
+        event.preventDefault();
+        let name = document.getElementById("name").value;
+        alert("Thank you, " + name + "! Your message has been received.");
+    }
+
+    function scrollToContact() {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: "smooth"
+        });
+    }
+</script>
+</body>
+</html>
